@@ -1,18 +1,45 @@
 # Tons
 
-To start your Phoenix server:
+*Transform your workouts into shareable achievements while unlocking intelligent training insights.*
 
-  * Run `mix setup` to install and setup dependencies
-  * Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Vision
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+FitShare bridges the gap between personal fitness tracking and social motivation, powered by data-driven training intelligence.
 
-Ready to run in production? Please [check our deployment guides](https://hexdocs.pm/phoenix/deployment.html).
+## Core Features
 
-## Learn more
+### 🎯 **Smart Workout Tracking**
+- Intuitive workout logging with exercise library
+- Real-time progress monitoring
+- Personal record tracking
 
-  * Official website: https://www.phoenixframework.org/
-  * Guides: https://hexdocs.pm/phoenix/overview.html
-  * Docs: https://hexdocs.pm/phoenix
-  * Forum: https://elixirforum.com/c/phoenix-forum
-  * Source: https://github.com/phoenixframework/phoenix
+### 📱 **Social-First Sharing**
+- Generate beautiful workout summary cards
+- Instagram/Facebook-ready designs
+- One-click social media sharing
+- Transform data into visual achievements
+
+### 🧠 **Intelligent Analytics & Planning**
+- **Predictive Training**: Plan your weights 6+ weeks ahead
+- **Non-Trivial Insights**: Discover hidden patterns in your training
+- **Progressive Planning**: AI-powered workout progression
+- **Performance Analytics**: Beyond basic charts - real intelligence
+
+## The Difference
+
+While other apps just store your data, FitShare:
+- **Motivates** through social sharing
+- **Predicts** your future performance
+- **Discovers** insights you wouldn't find manually
+- **Plans** your training progression automatically
+
+## Technology Stack
+
+- **Backend**: Elixir + Phoenix LiveView
+- **Database**: PostgreSQL
+- **Analytics**: Custom ML algorithms
+- **Image Generation**: Server-side graphics for social cards
+
+---
+
+*Building the future of intelligent, social fitness tracking.*
