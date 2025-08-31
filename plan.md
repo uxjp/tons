@@ -62,6 +62,56 @@ WorkoutSet
 ├── notes (string, optional) - "Easy", "Form felt off", etc.
 ```
 
+## Updated Set Schema
+
+```elixir
+Set
+├── id (UUID)
+├── workout_id (foreign key)
+├── exercise_id (foreign key)
+├── set_number (integer)
+├── reps (integer)
+├── weight_kg (decimal)
+├── effort (enum) - :easy, :moderate, :hard, :failure, :rpe_6, :rpe_7, :rpe_8, :rpe_9, :rpe_10
+├── status (enum) - :completed, :failed, :partial, :skipped
+├── form (enum) - :good_form, :poor_form, :personal_record, :warmup
+├── physical_state (enum) - :fresh, :fatigued, :pumped, :tight
+├── rest_seconds (integer, optional)
+├── completed_at (datetime)
+├── notes (string, optional)
+```
+
+## The Four Status Categories:
+
+### **1. Effort** (How hard was it?)
+- `easy` - Could have done many more reps
+- `moderate` - Had a few reps left in the tank  
+- `hard` - Close to failure, maybe 1-2 reps left
+- `failure` - Couldn't complete the intended reps
+- `rpe_6` through `rpe_10` - Rate of Perceived Exertion scale
+
+### **2. Status** (Did you complete it?)
+- `completed` - Finished as planned
+- `failed` - Couldn't complete the reps/weight
+- `partial` - Did some reps but stopped early
+- `skipped` - Planned but didn't do the set
+
+### **3. Form** (How was your technique?)
+- `good_form` - Technique felt solid
+- `poor_form` - Form broke down
+- `personal_record` - New PR!
+- `warmup` - Warmup set
+
+### **4. Physical State** (How did your body feel?)
+- `fresh` - Felt strong and energized
+- `fatigued` - Felt tired/worn out
+- `pumped` - Great muscle pump
+- `tight` - Muscles felt tight/restricted
+
+This gives you rich data to track your training quality while keeping each category focused and clear. All four fields would be optional, so users can track as much or as little detail as they want.
+
+Does this structure look good to you?
+
 ## MVP User Flow
 
 ### 1. Start Workout
