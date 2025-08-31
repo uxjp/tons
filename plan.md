@@ -224,3 +224,104 @@ Core: Planks, Crunches, Russian Twists, Dead Bugs
 - **Offline capability**: Consider PWA features for gym use
 
 This MVP focuses purely on accurate data capture - the foundation for all future social and analytics features.
+
+## Implementation Details
+
+### Phase 1 Progress - Set Schema Implementation
+
+#### ✅ Completed Steps:
+
+**1. Set Schema Creation**
+- Generated base schema: `mix phx.gen.schema Set sets set_number:integer reps:integer weight_kg:decimal rest_seconds:integer completed_at:naive_datetime notes:string`
+- Added four status enum fields to track workout quality:
+  - `effort`: :easy, :moderate, :hard, :failure, :rpe_6, :rpe_7, :rpe_8, :rpe_9, :rpe_10
+  - `status`: :complete, :failed, :partial, :skipped  
+  - `form`: :good, :poor, :average, :perfect
+  - `physical_state`: :fresh, :fatigued, :pumped, :tight
+
+**2. Database Schema (lib/tons/set.ex)**
+```elixir
+defmodule Tons.Set do
+  use Ecto.Schema
+  import Ecto.Changeset
+
+  schema "sets" do
+    field :set_number, :integer
+    field :reps, :integer
+    field :weight_kg, :decimal
+    field :rest_seconds, :integer
+    field :completed_at, :naive_datetime
+    field :notes, :string
+
+    field :effort, Ecto.Enum, values: [:easy, :moderate, :hard, :failure, :rpe_6, :rpe_7, :rpe_8, :rpe_9, :rpe_10]
+    field :status, Ecto.Enum, values: [:complete, :failed, :partial, :skipped]
+    field :form, Ecto.Enum, values: [:good, :poor, :average, :perfect]
+    field :physical_state, Ecto.Enum, values: [:fresh, :fatigued, :pumped, :tight]
+
+    timestamps(type: :utc_datetime)
+  end
+
+  def changeset(set, attrs) do
+    set
+    |> cast(attrs, [:set_number, :reps, :weight_kg, :rest_seconds, :completed_at, :notes,
+                    :effort, :status, :form, :physical_state])
+    |> validate_required([:set_number, :reps, :weight_kg])
+    |> validate_number(:set_number, greater_than: 0, less_than: 100)
+    |> validate_number(:reps, greater_than: 0, less_than: 1000)
+    |> validate_number(:weight_kg, greater_than: 0, less_than: 3000)
+    |> validate_number(:rest_seconds, greater_than_or_equal_to: 0, less_than: 30000)
+  end
+end
+```
+
+**3. Database Migration**
+- Created migration file: `priv/repo/migrations/*_create_sets.exs`
+- Added enum fields as string columns in database
+- Run migration: `mix ecto.migrate`
+
+**4. Testing & Database Access**
+- Tested schema in IEx: `iex -S mix`
+- Validated data insertion with enum values
+- Database connection via Docker: `docker run -it --rm --network host -e PGPASSWORD=postgres postgres:15 psql -h localhost -p 5432 -U postgres -d tons_dev`
+
+#### 🔄 Next Steps for Phase 1:
+
+**1. Create Exercise Schema**
+```bash
+mix phx.gen.schema Exercise exercises name:string category:string muscle_groups:array description:text
+```
+
+**2. Create Workout Schema**  
+```bash
+mix phx.gen.schema Workout workouts name:string location:string started_at:naive_datetime ended_at:naive_datetime notes:text
+```
+
+**3. Add Foreign Key Relationships**
+- Link Set to Workout and Exercise via foreign keys
+- Update Set schema with `belongs_to` associations
+
+**4. Create Exercise Seed Data**
+- Populate exercise library with initial data
+- Update `priv/repo/seeds.exs`
+
+**5. Basic LiveView Implementation**
+- Create workout session interface
+- Implement set logging functionality
+
+#### Database Commands:
+
+**Start Database:**
+```bash
+docker-compose up -d postgres
+```
+
+**Connect to Database:**
+```bash
+docker run -it --rm --network host -e PGPASSWORD=postgres postgres:15 psql -h localhost -p 5432 -U postgres -d tons_dev
+```
+
+**Check Data:**
+```sql
+\d sets
+SELECT * FROM sets;
+```
